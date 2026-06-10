@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Herramienta web para validar registros de produccion rural.">
+  <title>Validador de Producci&oacute;n Rural</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <span class="eyebrow">Herramienta de diagn&oacute;stico</span>
+      <h1>Validaci&oacute;n &aacute;gil de registros rurales</h1>
+      <p>Capture la informaci&oacute;n de producci&oacute;n y obtenga una evaluaci&oacute;n inmediata de la calidad del registro.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="layout-grid" aria-label="Validador de registros rurales">
+      <article class="card form-card">
+        <h2>Formulario de registro</h2>
+        <p class="description">Ingrese los datos del producto y valide su consistencia.</p>
+
+        <form id="formulario" novalidate>
+          <div class="field">
+            <label for="producto">Producto</label>
+            <input type="text" id="producto" name="producto" placeholder="Ej. maiz, cafe, leche">
+          </div>
+
+          <div class="field">
+            <label for="cantidad">Cantidad</label>
+            <input type="number" id="cantidad" name="cantidad" placeholder="Ej. 1200" min="0" step="any">
+          </div>
+
+          <div class="field">
+            <label for="unidad">Unidad de medida</label>
+            <input type="text" id="unidad" name="unidad" placeholder="Ej. kg, litros, arrobas">
+          </div>
+
+          <div class="field">
+            <label for="fecha">Fecha de registro</label>
+            <input type="date" id="fecha" name="fecha">
+          </div>
+
+          <div class="field">
+            <label for="responsable">Responsable</label>
+            <input type="text" id="responsable" name="responsable" placeholder="Nombre del responsable">
+          </div>
+
+          <div class="actions">
+            <button type="submit">Validar registro</button>
+            <button type="reset" class="button-secondary">Limpiar</button>
+          </div>
+        </form>
+
+        <div id="resultado" class="resultado" aria-live="polite">
+          Complete el formulario para revisar el registro.
+        </div>
+      </article>
+
+      <aside class="card info-card">
+        <section class="info-section">
+          <h2>&iquest;Qu&eacute; valida?</h2>
+          <ul class="benefits">
+            <li><strong>Campos obligatorios:</strong> todos deben estar completos.</li>
+            <li><strong>Cantidad v&aacute;lida:</strong> n&uacute;mero positivo mayor que cero.</li>
+            <li><strong>Fecha coherente:</strong> no permite fechas futuras.</li>
+            <li><strong>Advertencias:</strong> identifica cantidades at&iacute;picamente altas.</li>
+          </ul>
+        </section>
+
+        <section class="info-section">
+          <h2>Historial</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Cantidad</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody id="historial">
+                <tr>
+                  <td colspan="3">Sin registros v&aacute;lidos todav&iacute;a.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Validador de Producci&oacute;n Rural &middot; Artefacto diagn&oacute;stico web.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
